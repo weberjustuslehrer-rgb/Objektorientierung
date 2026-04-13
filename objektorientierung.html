@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Objektorientierung: Klassen & Objekte</title>
+    <style>
+        :root {
+            --primary: #2b6cb0;
+            --bg-color: #f7fafc;
+            --card-bg: #ffffff;
+            --text-dark: #2d3748;
+            --border-color: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        h1, h2 {
+            text-align: center;
+            color: var(--primary);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* --- Klassenkarten Style --- */
+        .class-section-wrapper {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .class-card {
+            background: var(--card-bg);
+            border: 2px solid var(--primary);
+            border-radius: 0; /* eckig */
+            width: 250px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .class-part {
+            padding: 10px;
+            border-bottom: 1px solid var(--border-color);
+            transition: background 0.2s;
+        }
+
+        .class-part:hover {
+            background-color: #ebf8ff;
+        }
+
+        .class-name {
+            font-weight: bold;
+            text-align: center;
+            background-color: var(--primary);
+            color: white;
+            font-size: 1.1em;
+        }
+
+        .class-part:last-child {
+            border-bottom: none;
+        }
+
+        .explanation-box {
+            background: #fffaf0;
+            border-left: 5px solid #dd6b20;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            min-height: 50px;
+        }
+
+        /* --- Generator Style --- */
+        .generator {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+            text-align: center;
+            border: 2px dashed #48bb78;
+        }
+
+        select, input, button {
+            padding: 10px;
+            margin: 5px;
+            font-size: 1em;
+            border-radius: 5px;
+            border: 1px solid #cbd5e0;
+        }
+
+        input {
+            min-width: 180px;
+        }
+
+        button.generate-btn {
+            background-color: #48bb78;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.1s;
+        }
+
+        button.generate-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* --- Objekte Style --- */
+        .objects-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .object-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            background: #edf2f7;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e0;
+            width: 280px;
+        }
+
+        .object-card {
+            background: #fff;
+            border: 2px solid #4a5568;
+            border-radius: 8px;
+            width: 100%;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .obj-header {
+            background: #4a5568;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+            padding: 8px;
+            text-decoration: underline;
+        }
+
+        .obj-body {
+            padding: 10px;
+            font-family: monospace;
+            font-size: 14px;
+        }
+
+        .method-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            margin-top: 5px;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-family: monospace;
+        }
+
+        .method-btn:hover {
+            background: #2c5282;
+        }
+
+        /* --- Visuelles Auto CSS --- */
+        .car-visual {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 20px;
+            transition: transform 0.3s;
+        }
+
+        .car-top {
+            width: 60%;
+            height: 30px;
+            background-color: var(--car-color);
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+        }
+
+        .car-body {
+            width: 120px;
+            height: 40px;
+            background-color: var(--car-color);
+            border-radius: 10px;
+            position: relative;
+        }
+
+        .car-visual.size-gross {
+            transform: scale(1.3);
+            margin-top: 30px;
+            margin-bottom: 10px;
+        }
+
+        .car-visual.size-klein {
+            transform: scale(0.8);
+        }
+
+        .wheel {
+            width: 24px;
+            height: 24px;
+            background: #1a202c;
+            border-radius: 50%;
+            position: absolute;
+            bottom: -10px;
+            border: 2px solid #cbd5e0;
+        }
+
+        .wheel.left {
+            left: 15px;
+        }
+
+        .wheel.right {
+            right: 15px;
+        }
+
+        .headlight-beam {
+            position: absolute;
+            right: -40px;
+            top: 10px;
+            width: 50px;
+            height: 20px;
+            background: linear-gradient(to right, rgba(255, 255, 0, 0.8), transparent);
+            border-radius: 50%;
+            display: none;
+        }
+
+        .honk-bubble {
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            border: 2px solid black;
+            padding: 5px 10px;
+            border-radius: 10px;
+            font-weight: bold;
+            opacity: 0;
+            transition: opacity 0.2s, transform 0.2s;
+            pointer-events: none;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Klassen und Objekte 🚗</h1>
+    
+    <h2>1. Die Klasse</h2>
+    <p style="text-align: center;">Klicke auf die verschiedenen Bereiche der Klassenkarten, um zu lernen, was sie bedeuten!</p>
+    
+    <div class="class-section-wrapper">
+        <div class="class-card">
+            <div class="class-part class-name" onclick="zeigeErklaerung('name')">Auto</div>
+            <div class="class-part" onclick="zeigeErklaerung('attribute')">
+                <strong>Attribute:</strong><br>
+                - farbe<br>
+                - größe<br>
+                - lichtAn
+            </div>
+            <div class="class-part" onclick="zeigeErklaerung('methoden')">
+                <strong>Methoden:</strong><br>
+                + hupen()<br>
+                + lichtUmschalten()
+            </div>
+        </div>
+
+        <div class="class-card">
+            <div class="class-part class-name" onclick="zeigeErklaerung('name')">Rechteck</div>
+            <div class="class-part" onclick="zeigeErklaerung('attribute')">
+                <strong>Attribute:</strong><br>
+                - breite<br>
+                - höhe<br>
+                - farbe
+            </div>
+            <div class="class-part" onclick="zeigeErklaerung('methoden')">
+                <strong>Methoden:</strong><br>
+                + flaecheBerechnen()<br>
+                + zeichnen()
+            </div>
+        </div>
+    </div>
+
+    <div id="erklaerung" class="explanation-box">
+        👈 Klicke auf den <strong>Namen</strong>, die <strong>Attribute</strong> oder die <strong>Methoden</strong> einer Klassenkarte!
+    </div>
+
+    <h2>2. Objekte erzeugen</h2>
+    <div class="generator">
+        <p>Nutze den Bauplan "Auto", um jetzt ein echtes <strong>Objekt</strong> (eine Instanz) zu erschaffen.</p>
+        
+        <label for="nameInput">Objektname: </label>
+        <input type="text" id="nameInput" placeholder="z. B. roterFlitzer">
+
+        <label for="colorSelect">Farbe: </label>
+        <select id="colorSelect">
+            <option value="#e53e3e">Rot</option>
+            <option value="#3182ce">Blau</option>
+            <option value="#48bb78">Grün</option>
+            <option value="#d69e2e">Gelb</option>
+            <option value="#805ad5">Lila</option>
+        </select>
+
+        <label for="sizeSelect">Größe: </label>
+        <select id="sizeSelect">
+            <option value="normal">Normal</option>
+            <option value="gross">Groß</option>
+            <option value="klein">Klein</option>
+        </select>
+
+        <button class="generate-btn" onclick="erstelleAuto()">✨ Auto-Objekt erzeugen!</button>
+    </div>
+
+    <h2>3. Erzeugte Objekte</h2>
+    <div id="objects-container" class="objects-container"></div>
+</div>
+
+<script>
+    // --- 1. Erklärungen für die Klassenkarte ---
+    function zeigeErklaerung(teil) {
+        const box = document.getElementById('erklaerung');
+
+        if (teil === 'name') {
+            box.innerHTML = "<strong>Klassenname:</strong> Das ist der Name des Bauplans. Er wird großgeschrieben. Er beschreibt allgemein, worum es geht (z.B. ein 'Auto' oder ein 'Rechteck'), aber noch kein spezieller Name!";
+        } else if (teil === 'attribute') {
+            box.innerHTML = "<strong>Attribute (Eigenschaften):</strong> Das sind die Merkmale/Eigenschaften, die jedes Objekt dieser Klasse haben wird. Ein Bauplan sagt: 'Jedes Auto MUSS eine Farbe haben'. Welche das ist, wird aber erst später beim Bauen festgelegt.";
+        } else if (teil === 'methoden') {
+            box.innerHTML = "<strong>Methoden (Fähigkeiten/Aktionen):</strong> Das sind Dinge, die das Objekt tun kann, also quasi die Fähigkeiten. Methoden sind meistens Verben. Ein Auto kann hupen oder das Licht umschalten. Wenn diese aufgerufen werden, passiert etwas mit dem Objekt.";
+        }
+    }
+
+    // --- 2. Objekt-Generator Logik ---
+    let autoZaehler = 0;
+    const lichtZustaende = {};
+
+    function erstelleAuto() {
+        autoZaehler++;
+
+        const farbe = document.getElementById('colorSelect').value;
+        const groesse = document.getElementById('sizeSelect').value;
+        const farbName = document.getElementById('colorSelect').options[document.getElementById('colorSelect').selectedIndex].text;
+
+        const nameInput = document.getElementById('nameInput').value.trim();
+        const objName = nameInput !== "" ? nameInput : "meinAuto" + autoZaehler;
+
+        const wrapper = document.createElement('div');
+        wrapper.className = 'object-wrapper';
+
+        const visuellesAuto = `
+            <div class="car-visual size-${groesse}" id="car-${autoZaehler}" style="--car-color: ${farbe};">
+                <div class="honk-bubble" id="honk-${autoZaehler}">TRÖÖT! 📢</div>
+                <div class="car-top"></div>
+                <div class="car-body">
+                    <div class="headlight-beam" id="light-${autoZaehler}"></div>
+                    <div class="wheel left"></div>
+                    <div class="wheel right"></div>
+                </div>
+            </div>
+        `;
+
+        const objektKarte = `
+            <div class="object-card">
+                <div class="obj-header">${objName} : Auto</div>
+                <div class="obj-body">
+                    <strong>Attribute:</strong><br>
+                    farbe = "${farbName}"<br>
+                    größe = "${groesse}"<br>
+                    lichtAn = <span id="bool-light-${autoZaehler}" style="color: red;">falsch</span>
+                    <hr style="margin: 10px 0;">
+                    <strong>Methoden:</strong><br>
+                    <button class="method-btn" onclick="hupen(${autoZaehler})">hupen()</button>
+                    <button class="method-btn" onclick="lichtUmschalten(${autoZaehler})">lichtUmschalten()</button>
+                </div>
+            </div>
+        `;
+
+        wrapper.innerHTML = visuellesAuto + objektKarte;
+        document.getElementById('objects-container').appendChild(wrapper);
+
+        document.getElementById('nameInput').value = "";
+    }
+
+    // --- 3. Methoden Logik (Interaktion) ---
+    function lichtUmschalten(id) {
+        if (lichtZustaende[id] === undefined) {
+            lichtZustaende[id] = false;
+        }
+
+        lichtZustaende[id] = !lichtZustaende[id];
+
+        const lichtStrahl = document.getElementById(`light-${id}`);
+        const booleanText = document.getElementById(`bool-light-${id}`);
+
+        if (lichtZustaende[id] === true) {
+            lichtStrahl.style.display = 'block';
+            booleanText.innerText = 'wahr';
+            booleanText.style.color = 'green';
+        } else {
+            lichtStrahl.style.display = 'none';
+            booleanText.innerText = 'falsch';
+            booleanText.style.color = 'red';
+        }
+    }
+
+    function hupen(id) {
+        const blase = document.getElementById(`honk-${id}`);
+        blase.style.opacity = '1';
+        blase.style.transform = 'translate(-50%, -10px)';
+
+        setTimeout(() => {
+            blase.style.opacity = '0';
+            blase.style.transform = 'translate(-50%, 0)';
+        }, 1500);
+    }
+</script>
+
+</body>
+</html>
